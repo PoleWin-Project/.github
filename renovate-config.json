@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Preset Renovate commun aux repos Polewin. Un repo l'étend avec github>PoleWin-Project/.github:renovate-config",
+  "extends": [
+    "config:recommended",
+    ":timezone(Europe/Paris)",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests",
+    ":semanticCommits"
+  ],
+  "schedule": ["* 0-6 * * 1"],
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "commitMessageAction": "met à jour",
+  "commitMessageTopic": "{{depName}}",
+  "commitMessageExtra": "vers {{#if isMajor}}v{{{newMajor}}}{{else}}{{{newValue}}}{{/if}}",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-6 * * 1"]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null,
+    "labels": ["dependencies", "security"]
+  },
+  "packageRules": [
+    {
+      "description": "Correctifs, mineures et empreintes : une seule PR par semaine, mergée seule si la CI est verte",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "les dépendances mineures",
+      "groupSlug": "mineures",
+      "automerge": true
+    },
+    {
+      "description": "Versions majeures : une PR par dépendance, relue à la main",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["dependencies", "major"]
+    }
+  ]
+}
