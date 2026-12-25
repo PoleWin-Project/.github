@@ -1,0 +1,62 @@
+name: Signaler un bug
+description: Quelque chose ne marche pas dans l'app ou l'API.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler ce bug.
+        Une faille de sécurité ne se signale jamais ici : suis `SECURITY.md`.
+        N'écris ni mot de passe, ni jeton, ni e-mail, ni donnée perso.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Que se passe-t-il ?
+      description: Décris le problème en quelques phrases.
+    validations:
+      required: true
+
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: |
+        1. Ouvrir l'écran ...
+        2. Appuyer sur ...
+        3. Voir l'erreur
+    validations:
+      required: true
+
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Ce qui devrait se passer
+    validations:
+      required: true
+
+  - type: dropdown
+    id: plateforme
+    attributes:
+      label: Où ?
+      options:
+        - App iOS
+        - App Android
+        - API
+        - Autre
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version de l'app, ou commit pour l'API.
+      placeholder: "1.4.0"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs ou captures
+      description: Retire toute donnée perso avant de coller.
+      render: shell
